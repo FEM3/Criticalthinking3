@@ -1,0 +1,38 @@
+import java.util.Scanner;
+
+public class TaxCalculator {
+
+    public static void main(String[] args) {
+       
+        Scanner input = new Scanner(System.in);
+
+        
+        System.out.print("What’s your weekly income (in dollars): ");
+        double income = input.nextDouble();
+
+        
+        double taxRate;
+
+        
+        if (income < 500) {
+            taxRate = .10;
+        } else if (income < 1500) {
+            taxRate = .15;
+        } else if (income < 2500) {
+            taxRate = .20;
+        } else {
+            taxRate = .30;
+        }
+
+        
+        double taxAmount = income * taxRate;
+
+        
+        System.out.println("Weekly Pay: $" + String.format("%.2f", income));
+        System.out.println("Taxes: " + (int)(taxRate * 100) + "%");
+        System.out.println("Weekly Average Tax Withheld: $" + String.format("%.2f", taxAmount));
+
+        
+        input.close();
+    }
+}
